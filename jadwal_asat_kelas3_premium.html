@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal ASAT Kelas 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #e8f0fe;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 16px;
+  }
+
+  .poster {
+    width: 620px;
+    background: linear-gradient(160deg, #0a1f6e 0%, #1a3fbe 35%, #2563eb 60%, #0891b2 100%);
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 80px rgba(10,31,110,0.45), 0 4px 16px rgba(0,0,0,0.2);
+  }
+
+  /* ── DECORATIVE BG SHAPES ── */
+  .bg-shapes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .shape { position: absolute; border-radius: 50%; opacity: 0.12; }
+  .s1 { width: 320px; height: 320px; background: #fff; top: -100px; right: -80px; }
+  .s2 { width: 200px; height: 200px; background: #7dd3fc; bottom: 40%; left: -60px; }
+  .s3 { width: 140px; height: 140px; background: #fbbf24; bottom: 80px; right: -30px; }
+  .s4 { width: 80px; height: 80px; background: #f472b6; top: 180px; left: 20px; opacity: 0.18; }
+  .dots { position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 28px 28px; }
+
+  /* ── STAR DECORATIONS ── */
+  .star { position: absolute; font-size: 22px; opacity: 0.55; animation: twinkle 3s ease-in-out infinite; }
+  .star:nth-child(1){ top: 18px; left: 20px; animation-delay: 0s; }
+  .star:nth-child(2){ top: 55px; right: 28px; font-size: 16px; animation-delay: 1s; }
+  .star:nth-child(3){ top: 100px; left: 55px; font-size: 12px; animation-delay: 0.5s; }
+  @keyframes twinkle { 0%,100%{opacity:0.4;transform:scale(1)} 50%{opacity:0.9;transform:scale(1.2)} }
+
+  /* ── HEADER ── */
+  .header { position: relative; padding: 36px 36px 28px; text-align: center; }
+
+  .school-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 6px 18px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .school-badge span { font-size: 12px; color: rgba(255,255,255,0.9); font-weight: 600; letter-spacing: 0.5px; }
+
+  .kelas-circle {
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px rgba(249,115,22,0.45), 0 0 0 6px rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 1;
+  }
+  .kelas-circle .num { font-family: 'Fredoka One', cursive; font-size: 48px; color: #fff; line-height: 1; }
+  .kelas-circle .lbl { font-size: 9px; color: rgba(255,255,255,0.85); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: -4px; }
+
+  .title-main {
+    font-family: 'Fredoka One', cursive;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .title-big {
+    font-family: 'Nunito', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    margin-bottom: 6px;
+  }
+  .title-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  /* ── WAVE DIVIDER ── */
+  .wave-wrap { margin-top: 24px; line-height: 0; }
+  .wave-wrap svg { display: block; width: 100%; }
+
+  /* ── BODY ── */
+  .body {
+    background: #f8faff;
+    padding: 0 28px 28px;
+    position: relative;
+  }
+
+  /* ── DAY CARDS ── */
+  .days { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+
+  .day-card {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .day-header::after {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  .day-icon-box {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .day-info { flex: 1; }
+  .day-name { font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 900; color: #fff; }
+  .day-desc { font-size: 10.5px; color: rgba(255,255,255,0.78); font-weight: 500; }
+  .day-num { font-family: 'Fredoka One', cursive; font-size: 26px; color: rgba(255,255,255,0.25); line-height: 1; }
+
+  .day-selasa .day-header { background: linear-gradient(90deg, #e05b3a, #f87171); }
+  .day-rabu   .day-header { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+  .day-kamis  .day-header { background: linear-gradient(90deg, #059669, #34d399); }
+  .day-jumat  .day-header { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+
+  /* ── SUBJECTS GRID ── */
+  .subjects {
+    background: #fff;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .subject {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    padding: 8px 14px 8px 10px;
+    flex: 1;
+    min-width: 160px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s;
+  }
+  .subject::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+  }
+  .subj-icon { font-size: 20px; flex-shrink: 0; }
+  .subj-info {}
+  .subj-sesi { font-size: 9.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.65; }
+  .subj-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+
+  .s-pai    { background: #fff5f5; } .s-pai::before    { background: #ef4444; } .s-pai .subj-name    { color: #b91c1c; } .s-pai .subj-sesi { color: #b91c1c; }
+  .s-ppkn   { background: #fffbeb; } .s-ppkn::before   { background: #f59e0b; } .s-ppkn .subj-name   { color: #92400e; } .s-ppkn .subj-sesi { color: #92400e; }
+  .s-bind   { background: #eff6ff; } .s-bind::before   { background: #3b82f6; } .s-bind .subj-name   { color: #1d4ed8; } .s-bind .subj-sesi { color: #1d4ed8; }
+  .s-mat    { background: #fff7ed; } .s-mat::before    { background: #f97316; } .s-mat .subj-name    { color: #c2410c; } .s-mat .subj-sesi { color: #c2410c; }
+  .s-komp   { background: #f0fdf4; } .s-komp::before   { background: #22c55e; } .s-komp .subj-name   { color: #15803d; } .s-komp .subj-sesi { color: #15803d; }
+  .s-ipas   { background: #ecfdf5; } .s-ipas::before   { background: #10b981; } .s-ipas .subj-name   { color: #065f46; } .s-ipas .subj-sesi { color: #065f46; }
+  .s-seni   { background: #fdf4ff; } .s-seni::before   { background: #a855f7; } .s-seni .subj-name   { color: #7e22ce; } .s-seni .subj-sesi { color: #7e22ce; }
+  .s-bsunda { background: #f0fdf4; } .s-bsunda::before { background: #16a34a; } .s-bsunda .subj-name { color: #14532d; } .s-bsunda .subj-sesi { color: #14532d; }
+  .s-bing   { background: #f5f3ff; } .s-bing::before   { background: #8b5cf6; } .s-bing .subj-name   { color: #5b21b6; } .s-bing .subj-sesi { color: #5b21b6; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(160deg, #0a1f6e 0%, #1a3fbe 60%, #2563eb 100%);
+    padding: 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, #fbbf24, #f97316, #ec4899, #8b5cf6, #3b82f6, #10b981); }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .footer-note { font-size: 11px; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 6px; }
+  .footer-note strong { color: #fbbf24; }
+  .footer-tag { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 5px 14px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.9); letter-spacing: 0.3px; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- BG SHAPES -->
+  <div class="bg-shapes">
+    <div class="dots"></div>
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+    <div class="shape s4"></div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="star">✦</div>
+    <div class="star">✧</div>
+    <div class="star">✦</div>
+
+    <div class="school-badge">
+      <span>🏫</span>
+      <span>SEKOLAH DASAR · TAHUN PELAJARAN 2025/2026</span>
+    </div>
+
+    <div class="kelas-circle">
+      <div class="num">3</div>
+      <div class="lbl">KELAS</div>
+    </div>
+
+    <div class="title-main">Asesmen Sumatif Akhir Tahun</div>
+    <div class="title-big">Jadwal ASAT<br>Kelas Tiga</div>
+    <div class="title-sub">📅 Selasa – Jumat &nbsp;·&nbsp; 9 Mata Pelajaran</div>
+
+    <div class="wave-wrap">
+      <svg viewBox="0 0 620 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,20 C80,50 180,0 310,25 C440,50 540,10 620,30 L620,50 L0,50 Z" fill="#f8faff"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <div class="days">
+
+      <!-- SELASA -->
+      <div class="day-card day-selasa">
+        <div class="day-header">
+          <div class="day-icon-box">📅</div>
+          <div class="day-info">
+            <div class="day-name">Selasa</div>
+            <div class="day-desc">2 mata pelajaran</div>
+          </div>
+          <div class="day-num">01</div>
+        </div>
+        <div class="subjects">
+          <div class="subject s-pai">
+            <div class="subj-icon">🕌</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 1</div>
+              <div class="subj-name">PAI</div>
+            </div>
+          </div>
+          <div class="subject s-ppkn">
+            <div class="subj-icon">🦅</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 2</div>
+              <div class="subj-name">Pend. Pancasila</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RABU -->
+      <div class="day-card day-rabu">
+        <div class="day-header">
+          <div class="day-icon-box">📅</div>
+          <div class="day-info">
+            <div class="day-name">Rabu</div>
+            <div class="day-desc">2 mata pelajaran</div>
+          </div>
+          <div class="day-num">02</div>
+        </div>
+        <div class="subjects">
+          <div class="subject s-bind">
+            <div class="subj-icon">📖</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 1</div>
+              <div class="subj-name">Bahasa Indonesia</div>
+            </div>
+          </div>
+          <div class="subject s-mat">
+            <div class="subj-icon">🔢</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 2</div>
+              <div class="subj-name">Matematika</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAMIS -->
+      <div class="day-card day-kamis">
+        <div class="day-header">
+          <div class="day-icon-box">📅</div>
+          <div class="day-info">
+            <div class="day-name">Kamis</div>
+            <div class="day-desc">3 mata pelajaran</div>
+          </div>
+          <div class="day-num">03</div>
+        </div>
+        <div class="subjects">
+          <div class="subject s-komp">
+            <div class="subj-icon">💻</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 1</div>
+              <div class="subj-name">Komputer</div>
+            </div>
+          </div>
+          <div class="subject s-ipas">
+            <div class="subj-icon">🔬</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 2</div>
+              <div class="subj-name">IPAS</div>
+            </div>
+          </div>
+          <div class="subject s-seni" style="min-width:120px;flex:0 0 auto;">
+            <div class="subj-icon">🎨</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 3</div>
+              <div class="subj-name">Seni</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUMAT -->
+      <div class="day-card day-jumat">
+        <div class="day-header">
+          <div class="day-icon-box">📅</div>
+          <div class="day-info">
+            <div class="day-name">Jumat</div>
+            <div class="day-desc">2 mata pelajaran</div>
+          </div>
+          <div class="day-num">04</div>
+        </div>
+        <div class="subjects">
+          <div class="subject s-bsunda">
+            <div class="subj-icon">🗺️</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 1</div>
+              <div class="subj-name">Bahasa Sunda</div>
+            </div>
+          </div>
+          <div class="subject s-bing">
+            <div class="subj-icon">🌐</div>
+            <div class="subj-info">
+              <div class="subj-sesi">Sesi 2</div>
+              <div class="subj-name">Bahasa Inggris</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-inner">
+      <div class="footer-note">📌 <strong>Catatan:</strong> Jadwal dapat berubah sesuai kebijakan sekolah</div>
+      <div class="footer-tag">✨ TA 2025/2026</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
